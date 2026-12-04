@@ -16,19 +16,20 @@ export type Database = {
     Tables: {
       custom_pages: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           slug: string
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          content?: Json
+          content?: NonNullable<Json>
           slug: string
           title: string
           updated_at?: string
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           slug?: string
           title?: string
           updated_at?: string
@@ -44,6 +45,7 @@ export type Database = {
           sort_order: number
           target: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -72,6 +74,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           created_at?: string
@@ -102,6 +105,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           description?: string
           id?: string
@@ -131,6 +135,7 @@ export type Database = {
           neighborhood: string
           phone: string
         }
+        ComputedFields: never
         Insert: {
           city: string
           created_at?: string
@@ -161,6 +166,7 @@ export type Database = {
           photo_problem_url: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           comment?: string | null
@@ -189,17 +195,18 @@ export type Database = {
         Row: {
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -210,6 +217,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -237,6 +245,7 @@ export type Database = {
           timezone: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           country?: string | null
