@@ -36,6 +36,13 @@
       "when": 1794662007607,
       "tag": "0004_site_images_reads_via_server",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796384898748,
+      "tag": "0005_visitor_counter_appointments_other_services",
+      "breakpoints": true
     }
   ]
 }

@@ -14,12 +14,13 @@ Deno.serve(async (req) => {
     const { path } = await req.json().catch(() => ({}));
     if (typeof path !== "string" || !PATH_RE.test(path) || path.includes("..")) return json({ error: "invalid" }, 400);
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-    const [prod, post, hero] = await Promise.all([
+    const [prod, post, hero, other] = await Promise.all([
       admin.from("products").select("id").eq("image_path", path).limit(1),
       admin.from("posts").select("id").eq("image_url", path).eq("published", true).limit(1),
       admin.from("site_settings").select("key").eq("key", "hero").eq("value->>image_path", path).limit(1),
+      admin.from("other_services").select("id").eq("image_url", path).eq("published", true).limit(1),
     ]);
-    const used = (prod.data?.length ?? 0) + (post.data?.length ?? 0) + (hero.data?.length ?? 0) > 0;
+    const used = (prod.data?.length ?? 0) + (post.data?.length ?? 0) + (hero.data?.length ?? 0) + (other.data?.length ?? 0) > 0;
     if (!used) return json({ error: "not_found" }, 404);
     const { data, error } = await admin.storage.from("site-images").createSignedUrl(path, 3600);
     if (error || !data) return json({ error: "not_found" }, 404);

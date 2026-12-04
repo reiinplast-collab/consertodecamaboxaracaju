@@ -5,6 +5,7 @@ import ServicesSection from "@/components/ServicesSection";
 import BrandsSection from "@/components/BrandsSection";
 import AboutSection from "@/components/AboutSection";
 import ContactSection from "@/components/ContactSection";
+import VisitorCounter from "@/components/VisitorCounter";
 
 const Index = () => {
   return (
@@ -16,6 +17,7 @@ const Index = () => {
       <BrandsSection />
       <AboutSection />
       <ContactSection />
+      <VisitorCounter />
     </div>
   );
 };

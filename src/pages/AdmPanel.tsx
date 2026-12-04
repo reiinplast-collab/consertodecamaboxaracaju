@@ -14,6 +14,8 @@ import AdmPostsEditor from "@/components/adm/AdmPostsEditor";
 import AdmRequests from "@/components/adm/AdmRequests";
 import AdmVisits from "@/components/adm/AdmVisits";
 import AdmProductsEditor from "@/components/adm/AdmProductsEditor";
+import AdmAppointments from "@/components/adm/AdmAppointments";
+import AdmOtherServicesEditor from "@/components/adm/AdmOtherServicesEditor";
 import AdmServiceVideosEditor from "@/components/adm/AdmServiceVideosEditor";
 
 const AdmPanel = () => {
@@ -82,6 +84,8 @@ const AdmPanel = () => {
             <TabsTrigger value="posts">Postagens</TabsTrigger>
             <TabsTrigger value="products">Produtos</TabsTrigger>
             <TabsTrigger value="service-videos">Vídeos de serviços</TabsTrigger>
+            <TabsTrigger value="other-services">Outros serviços</TabsTrigger>
+            <TabsTrigger value="appointments">Agendados</TabsTrigger>
             <TabsTrigger value="requests">Pedidos</TabsTrigger>
             <TabsTrigger value="visits">Visitas</TabsTrigger>
           </TabsList>
@@ -94,6 +98,8 @@ const AdmPanel = () => {
           <TabsContent value="posts"><AdmPostsEditor /></TabsContent>
           <TabsContent value="products"><AdmProductsEditor /></TabsContent>
           <TabsContent value="service-videos"><AdmServiceVideosEditor /></TabsContent>
+          <TabsContent value="other-services"><AdmOtherServicesEditor /></TabsContent>
+          <TabsContent value="appointments"><AdmAppointments /></TabsContent>
           <TabsContent value="requests"><AdmRequests /></TabsContent>
           <TabsContent value="visits"><AdmVisits /></TabsContent>
         </Tabs>

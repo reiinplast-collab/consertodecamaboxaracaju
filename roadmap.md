@@ -5,4 +5,4 @@
 - [x] Criar catálogo com 10 espaços e acesso pelo menu.
 - [x] Salvar cadastro de compra antes de abrir o catálogo e incluir identificação na mensagem do WhatsApp.
 - [x] Adicionar edição, upload, preços, salvamento e exclusão no ADM.
-- [x] Verificar cadastro, catálogo, compra e administração.
+- [x] Verificar cadastro, catálogo, compra e administração.- [x] Contador de visitantes, painel de agendados no ADM e seção Outros Serviços editável.

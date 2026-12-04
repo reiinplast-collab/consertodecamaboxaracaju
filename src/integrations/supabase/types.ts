@@ -14,6 +14,37 @@ export type Database = {
   }
   public: {
     Tables: {
+      appointments: {
+        Row: {
+          address: string
+          created_at: string
+          id: string
+          name: string
+          phone: string
+          scheduled_date: string
+          service_type: string
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string
+          created_at?: string
+          id?: string
+          name: string
+          phone: string
+          scheduled_date: string
+          service_type?: string
+        }
+        Update: {
+          address?: string
+          created_at?: string
+          id?: string
+          name?: string
+          phone?: string
+          scheduled_date?: string
+          service_type?: string
+        }
+        Relationships: []
+      }
       custom_pages: {
         Row: {
           content: NonNullable<Json>
@@ -61,6 +92,37 @@ export type Database = {
           label?: string
           sort_order?: number
           target?: string
+        }
+        Relationships: []
+      }
+      other_services: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          image_url: string | null
+          published: boolean
+          subtitle: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          published?: boolean
+          subtitle?: string
+          title: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          published?: boolean
+          subtitle?: string
+          title?: string
         }
         Relationships: []
       }
@@ -232,6 +294,22 @@ export type Database = {
         }
         Relationships: []
       }
+      visitor_counter: {
+        Row: {
+          id: string
+          visitor_count: number
+        }
+        ComputedFields: never
+        Insert: {
+          id: string
+          visitor_count?: number
+        }
+        Update: {
+          id?: string
+          visitor_count?: number
+        }
+        Relationships: []
+      }
       visits: {
         Row: {
           city: string | null
@@ -283,6 +361,10 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      increment_visitor_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
       }
     }
     Enums: {
