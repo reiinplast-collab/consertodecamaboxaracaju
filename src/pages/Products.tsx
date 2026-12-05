@@ -75,14 +75,14 @@ const Products = () => {
     </main>
     <Dialog open={registering} onOpenChange={(open) => { if (!open && !buyer) navigate("/"); setRegistering(open); }}>
       <DialogContent className="max-w-lg w-[calc(100%-2rem)] max-h-[90dvh] overflow-y-auto rounded-lg">
-        <DialogHeader><DialogTitle className="text-primary leading-snug">CADASTRO DE COMPRA</DialogTitle><DialogDescription>Seus dados de contato para atendimento sobre produtos.</DialogDescription></DialogHeader>
+        <DialogHeader><DialogTitle className="text-primary leading-snug">CADASTRO PARA ORÇAMENTO</DialogTitle><DialogDescription>Seus dados de contato para atendimento sobre produtos.</DialogDescription></DialogHeader>
         <form onSubmit={saveBuyer} className="space-y-4">
           <div><Label htmlFor="buyer-name">Nome completo</Label><Input id="buyer-name" autoComplete="name" required maxLength={120} value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} /></div>
           <div><Label htmlFor="buyer-phone">Telefone com DDD</Label><Input id="buyer-phone" type="tel" inputMode="tel" autoComplete="tel-national" placeholder="(79) 98839-2252" required maxLength={16} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></div>
           <div><Label htmlFor="buyer-neighborhood">Bairro</Label><Input id="buyer-neighborhood" required maxLength={120} value={form.neighborhood} onChange={(e) => setForm({ ...form, neighborhood: e.target.value })} /></div>
           <div><Label htmlFor="buyer-city">Cidade</Label><Input id="buyer-city" autoComplete="address-level2" required maxLength={120} value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} /></div>
           <p className="text-xs text-muted-foreground">Ao comprar, esses dados serão incluídos na mensagem. O envio usa a conta do WhatsApp aberta no seu aparelho.</p>
-          <Button type="submit" disabled={saving} className="w-full">{saving && <Loader2 className="w-4 h-4 animate-spin mr-2" />} Salvar</Button>
+          <Button type="submit" disabled={saving} className="w-full">{saving && <Loader2 className="w-4 h-4 animate-spin mr-2" />} INICIAR</Button>
         </form>
       </DialogContent>
     </Dialog>
