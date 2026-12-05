@@ -5,4 +5,10 @@
 - [x] Criar catálogo com 10 espaços e acesso pelo menu.
 - [x] Salvar cadastro de compra antes de abrir o catálogo e incluir identificação na mensagem do WhatsApp.
 - [x] Adicionar edição, upload, preços, salvamento e exclusão no ADM.
-- [x] Verificar cadastro, catálogo, compra e administração.- [x] Contador de visitantes, painel de agendados no ADM e seção Outros Serviços editável.
+- [x] Verificar cadastro, catálogo, compra e administração.
+- [x] Contador de visitantes, painel de agendados no ADM e seção Outros Serviços editável.
+- [ ] Permitir adicionar produtos além dos dez espaços iniciais no ADM.
+- [ ] Abrir detalhes de cada produto com lista de outros produtos.
+- [ ] Criar carrinho persistente na sessão com quantidades, total e solicitação pelo WhatsApp.
+- [ ] Criar catálogo e edição ADM para Manutenção Hospitalar e adicionar ao menu.
+- [ ] Testar cadastro, carrinho, detalhes e administração dos dois catálogos.

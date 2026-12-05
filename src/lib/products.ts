@@ -1,8 +1,17 @@
 import type { Tables } from "@/integrations/supabase/types";
 
 export type Product = Tables<"products">;
+export type CatalogCategory = "products" | "hospital";
 export type Buyer = { full_name: string; phone: string; neighborhood: string; city: string };
 export const PRODUCT_SLOTS = Array.from({ length: 10 }, (_, index) => index + 1);
+export function catalogSlots(products: Pick<Product, "slot">[]) {
+  return [...new Set([...PRODUCT_SLOTS, ...products.map((product) => product.slot)])].sort((a, b) => a - b);
+}
+export function nextProductSlot(products: Pick<Product, "slot">[]) {
+  return Math.max(10, ...products.map((product) => product.slot)) + 1;
+}
+export const catalogPath = (category: CatalogCategory) => category === "hospital" ? "/manutencao-hospitalar" : "/produtos";
+export const productPath = (product: Pick<Product, "id" | "category">) => `${catalogPath(product.category === "hospital" ? "hospital" : "products")}/${product.id}`;
 export const BUYER_SESSION_KEY = "rp-purchase-contact";
 export const formatPrice = (price: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(price);
 
@@ -34,9 +43,11 @@ export function purchaseUrl(product: Pick<Product, "title" | "price" | "id">, bu
   return `https://wa.me/5579988392252?text=${encodeURIComponent(message)}`;
 }
 
-export async function loadProducts() {
+export async function loadProducts(category: CatalogCategory | "all" = "products") {
   const [{ supabase }, { getSignedImageUrl }] = await Promise.all([import("@/integrations/supabase/client"), import("@/lib/site-content")]);
-  const { data, error } = await supabase.from("products").select("*").order("slot");
+  let query = supabase.from("products").select("*").order("slot");
+  if (category !== "all") query = query.eq("category", category);
+  const { data, error } = await query;
   if (error) throw error;
   const products = data ?? [];
   const entries = await Promise.all(products.map(async (product) => [product.id, await getSignedImageUrl("site-images", product.image_path)] as const));

@@ -83,6 +83,7 @@ const AdmPanel = () => {
             <TabsTrigger value="social">Redes sociais</TabsTrigger>
             <TabsTrigger value="posts">Postagens</TabsTrigger>
             <TabsTrigger value="products">Produtos</TabsTrigger>
+            <TabsTrigger value="hospital">Manutenção Hospitalar</TabsTrigger>
             <TabsTrigger value="service-videos">Vídeos de serviços</TabsTrigger>
             <TabsTrigger value="other-services">Outros serviços</TabsTrigger>
             <TabsTrigger value="appointments">Agendados</TabsTrigger>
@@ -97,6 +98,7 @@ const AdmPanel = () => {
           <TabsContent value="social"><AdmSocialEditor /></TabsContent>
           <TabsContent value="posts"><AdmPostsEditor /></TabsContent>
           <TabsContent value="products"><AdmProductsEditor /></TabsContent>
+          <TabsContent value="hospital"><AdmProductsEditor category="hospital" /></TabsContent>
           <TabsContent value="service-videos"><AdmServiceVideosEditor /></TabsContent>
           <TabsContent value="other-services"><AdmOtherServicesEditor /></TabsContent>
           <TabsContent value="appointments"><AdmAppointments /></TabsContent>

@@ -53,7 +53,7 @@ const SiteHeader = () => {
           </div>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-5">
+        <nav className="hidden xl:flex flex-wrap justify-end items-center gap-3 text-sm">
           {items.map(renderLink)}
           <div className="flex items-center gap-2 border-l border-border pl-4">
             {socialLinks.map((s) => (
@@ -70,13 +70,13 @@ const SiteHeader = () => {
           </Link>
         </nav>
 
-        <button className="md:hidden p-2" onClick={() => setOpen(!open)} aria-label="Menu">
+        <Button variant="ghost" size="icon" className="xl:hidden shrink-0" onClick={() => setOpen(!open)} aria-label="Menu">
           {open ? <CloseIcon className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        </Button>
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-border bg-background">
+        <div className="xl:hidden border-t border-border bg-background">
           <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
             {items.map(renderLink)}
             {socialLinks.length > 0 && (

@@ -43,6 +43,13 @@
       "when": 1796384898748,
       "tag": "0005_visitor_counter_appointments_other_services",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796475245709,
+      "tag": "0006_expand_catalog_with_hospital_services",
+      "breakpoints": true
     }
   ]
 }

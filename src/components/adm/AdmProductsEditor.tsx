@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ImagePlus, Loader2, Pencil, Save, Trash2, Upload } from "lucide-react";
+import { ImagePlus, Loader2, Pencil, Plus, Save, Trash2, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
-import { PRODUCT_SLOTS, formatPrice, loadProducts, type Product } from "@/lib/products";
+import { catalogSlots, nextProductSlot, formatPrice, loadProducts, type Product, type CatalogCategory } from "@/lib/products";
 import { toast } from "sonner";
 
 type Draft = { slot: number; title: string; description: string; price: string; image_path: string | null };
-const AdmProductsEditor = () => {
+const AdmProductsEditor = ({ category = "products" }: { category?: CatalogCategory }) => {
+  const hospital = category === "hospital";
   const [products, setProducts] = useState<Product[]>([]);
   const [urls, setUrls] = useState<Record<string, string | null>>({});
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -23,11 +24,11 @@ const AdmProductsEditor = () => {
 
   const load = async () => {
     setLoading(true); setFailed(false);
-    try { const result = await loadProducts(); setProducts(result.products); setUrls(result.urls); }
+    try { const result = await loadProducts(category); setProducts(result.products); setUrls(result.urls); }
     catch { setFailed(true); toast.error("Não foi possível carregar os produtos."); }
     finally { setLoading(false); }
   };
-  useEffect(() => { void load(); }, []);
+  useEffect(() => { void load(); }, [category]);
   useEffect(() => {
     if (!file) { setPreview(null); return; }
     const url = URL.createObjectURL(file); setPreview(url);
@@ -54,9 +55,9 @@ const AdmProductsEditor = () => {
         uploaded = path; imagePath = path;
       }
       const existing = products.find((product) => product.slot === draft.slot);
-      const { error } = await supabase.from("products").upsert({ ...(existing ? { id: existing.id } : {}), slot: draft.slot, title: draft.title.trim(), description: draft.description.trim(), price, image_path: imagePath }, { onConflict: "slot" });
+      const { error } = await supabase.from("products").upsert({ ...(existing ? { id: existing.id } : {}), category, slot: draft.slot, title: draft.title.trim(), description: draft.description.trim(), price, image_path: imagePath }, { onConflict: "category,slot" });
       if (error) throw error;
-      setDraft(null); setFile(null); toast.success("Produto salvo!"); await load();
+      setDraft(null); setFile(null); toast.success(hospital ? "Serviço salvo!" : "Produto salvo!"); await load();
     } catch (error) {
       if (uploaded) await supabase.storage.from("site-images").remove([uploaded]);
       toast.error(error instanceof Error ? error.message : "Não foi possível salvar o produto.");
@@ -74,9 +75,9 @@ const AdmProductsEditor = () => {
   };
 
   return <section className="space-y-6">
-    <div className="flex flex-wrap items-baseline justify-between gap-3"><h2 className="text-xl font-bold text-primary">Loja de produtos</h2><span className="text-sm text-muted-foreground">{products.length} de 10 espaços preenchidos</span></div>
+    <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-xl font-bold text-primary">{hospital ? "Manutenção Hospitalar" : "Loja de produtos"}</h2><span className="text-sm text-muted-foreground">{products.length} {hospital ? "serviços" : "produtos"} cadastrados</span></div><Button disabled={loading || failed || saving} onClick={() => edit(nextProductSlot(products))}><Plus className="w-4 h-4 mr-2" />{hospital ? "Adicionar serviço" : "Adicionar produto"}</Button></div>
     {loading ? <Loader2 className="w-7 h-7 animate-spin text-primary mx-auto" /> : failed ? <Button onClick={load} variant="outline">Tentar novamente</Button> : <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-      {PRODUCT_SLOTS.map((slot) => {
+      {catalogSlots(products).map((slot) => {
         const product = products.find((item) => item.slot === slot);
         return <article key={slot} className="border border-border rounded-lg overflow-hidden bg-card flex flex-col">
           <div className="aspect-[4/3] bg-muted flex items-center justify-center">{product && urls[product.id] ? <img src={urls[product.id] ?? undefined} alt={product.title} className="w-full h-full object-contain" /> : <ImagePlus className="w-9 h-9 text-muted-foreground" />}</div>
@@ -91,15 +92,15 @@ const AdmProductsEditor = () => {
     </div>}
     <Dialog open={!!draft} onOpenChange={(open) => { if (!open && !saving) { setDraft(null); setFile(null); } }}>
       <DialogContent className="w-[calc(100%-2rem)] max-w-xl max-h-[90dvh] overflow-y-auto rounded-lg" onInteractOutside={(event) => { if (saving) event.preventDefault(); }}>
-        <DialogHeader><DialogTitle className="text-primary">Produto — espaço {draft?.slot}</DialogTitle><DialogDescription>Imagem, informações e preço do produto.</DialogDescription></DialogHeader>
+        <DialogHeader><DialogTitle className="text-primary">{hospital ? "Serviço" : "Produto"} — espaço {draft?.slot}</DialogTitle><DialogDescription>Imagem, informações e preço do produto.</DialogDescription></DialogHeader>
         {draft && <form onSubmit={save} className="space-y-4">
           {(preview || (draft.image_path && urls[products.find((product) => product.slot === draft.slot)?.id ?? ""])) && <img src={preview ?? urls[products.find((product) => product.slot === draft.slot)?.id ?? ""] ?? undefined} alt="Imagem do produto" className="w-full h-44 object-contain bg-muted rounded-md" />}
           <input ref={input} type="file" accept="image/*" aria-label="Imagem do produto" className="hidden" onChange={(event) => setFile(event.target.files?.[0] ?? null)} />
           <div className="flex gap-2 flex-wrap"><Button type="button" variant="outline" onClick={() => input.current?.click()} disabled={saving}><Upload className="w-4 h-4 mr-2" /> Escolher imagem</Button>{(file || draft.image_path) && <Button type="button" variant="ghost" onClick={() => { setFile(null); setDraft({ ...draft, image_path: null }); }}>Remover imagem</Button>}</div>
-          <div><Label htmlFor="product-title">Nome do produto</Label><Input id="product-title" required maxLength={160} value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} /></div>
-          <div><Label htmlFor="product-description">Informações do produto</Label><Textarea id="product-description" rows={4} value={draft.description} onChange={(event) => setDraft({ ...draft, description: event.target.value })} /></div>
+          <div><Label htmlFor="product-title">{hospital ? "Nome do serviço" : "Nome do produto"}</Label><Input id="product-title" required maxLength={160} value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} /></div>
+          <div><Label htmlFor="product-description">{hospital ? "Descrição do serviço" : "Informações do produto"}</Label><Textarea id="product-description" rows={4} value={draft.description} onChange={(event) => setDraft({ ...draft, description: event.target.value })} /></div>
           <div><Label htmlFor="product-price">Preço (R$)</Label><Input id="product-price" inputMode="decimal" placeholder="0,00" required value={draft.price} onChange={(event) => setDraft({ ...draft, price: event.target.value })} /></div>
-          <div className="flex gap-2"><Button type="submit" disabled={saving}>{saving ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Save className="w-4 h-4 mr-2" />} Salvar produto</Button><Button type="button" variant="ghost" disabled={saving} onClick={() => { setDraft(null); setFile(null); }}>Cancelar</Button></div>
+          <div className="flex gap-2"><Button type="submit" disabled={saving}>{saving ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Save className="w-4 h-4 mr-2" />} {hospital ? "Salvar serviço" : "Salvar produto"}</Button><Button type="button" variant="ghost" disabled={saving} onClick={() => { setDraft(null); setFile(null); }}>Cancelar</Button></div>
         </form>}
       </DialogContent>
     </Dialog>

@@ -1,10 +1,18 @@
 import { describe, expect, test } from "bun:test";
-import { PRODUCT_SLOTS, purchaseUrl, validBuyer } from "../src/lib/products";
+import { PRODUCT_SLOTS, catalogSlots, nextProductSlot, productPath, purchaseUrl, validBuyer } from "../src/lib/products";
 
 const buyer = { full_name: "Cliente Teste", phone: "79912345678", neighborhood: "Centro", city: "Aracaju" };
 describe("Produtos", () => {
   test("inicia com dez espaços numerados", () => {
     expect(PRODUCT_SLOTS).toEqual([1,2,3,4,5,6,7,8,9,10]);
+  });
+  test("permite adicionar produtos além dos dez espaços iniciais", () => {
+    expect(nextProductSlot(PRODUCT_SLOTS.map((slot) => ({ slot })))).toBe(11);
+    expect(catalogSlots([{ slot: 11 }, { slot: 12 }])).toEqual([1,2,3,4,5,6,7,8,9,10,11,12]);
+  });
+  test("abre detalhes separados para produtos e manutenção hospitalar", () => {
+    expect(productPath({ id: "cama", category: "products" })).toBe("/produtos/cama");
+    expect(productPath({ id: "maca", category: "hospital" })).toBe("/manutencao-hospitalar/maca");
   });
   test("envia compra para o WhatsApp solicitado", () => {
     const url = new URL(purchaseUrl({ id: "produto-teste", title: "Colchão de mola", price: 250 }, buyer, "https://rp.example"));

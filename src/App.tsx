@@ -35,6 +35,9 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/post/:id" element={<PostDetail />} />
             <Route path="/produtos" element={<Products />} />
+            <Route path="/produtos/:id" element={<Products />} />
+            <Route path="/manutencao-hospitalar" element={<Products category="hospital" />} />
+            <Route path="/manutencao-hospitalar/:id" element={<Products category="hospital" />} />
             <Route path="/adm/login" element={<AdmLogin />} />
             <Route path="/adm" element={<AdmPanel />} />
             <Route path="*" element={<NotFound />} />
