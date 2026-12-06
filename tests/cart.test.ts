@@ -4,8 +4,8 @@ import type { Product } from "../src/lib/products";
 
 const buyer = { full_name: "Cliente Teste", phone: "79912345678", neighborhood: "Centro", city: "Aracaju" };
 const products: Product[] = [
-  { id: "cama", title: "Cama box", price: 100.10, description: "Cama casal", category: "products", slot: 1, image_path: null, updated_at: "2026-12-05" },
-  { id: "maca", title: "Reforma de maca", price: 250.25, description: "Reforma hospitalar", category: "hospital", slot: 1, image_path: null, updated_at: "2026-12-05" },
+  { id: "cama", title: "Cama box", price: 100.10, description: "Cama casal", category: "products", slot: 1, image_path: null, image_paths: [], updated_at: "2026-12-05" },
+  { id: "maca", title: "Reforma de maca", price: 250.25, description: "Reforma hospitalar", category: "hospital", slot: 1, image_path: null, image_paths: [], updated_at: "2026-12-05" },
 ];
 describe("Carrinho de produtos e serviços", () => {
   test("acumula os itens e quantidades escolhidos", () => {

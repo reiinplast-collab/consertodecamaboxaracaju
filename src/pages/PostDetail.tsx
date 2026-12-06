@@ -46,7 +46,7 @@ const PostDetail = () => {
             <div className="prose prose-lg max-w-none text-foreground whitespace-pre-wrap leading-relaxed">
               {post.body}
             </div>
-            <ShareButton postId={post.id} title={post.title} />
+            <ShareButton postId={post.id} title={post.title} text={post.body} imageUrl={url} />
           </article>
         )}
       </main>

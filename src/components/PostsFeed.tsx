@@ -56,7 +56,7 @@ const PostsFeed = () => {
                   <span className="inline-flex items-center gap-2 text-primary font-semibold">
                     Ler mais <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </span>
-                  <ShareButton postId={latest.id} title={latest.title} />
+                  <ShareButton postId={latest.id} title={latest.title} text={latest.body} imageUrl={urls[latest.id]} />
                 </div>
               </CardContent>
             </div>
@@ -73,7 +73,7 @@ const PostsFeed = () => {
                     <div className="text-xs text-foreground mb-1">{new Date(p.created_at).toLocaleDateString("pt-BR")}</div>
                     <h4 className="font-bold text-primary mb-1 group-hover:underline">{p.title}</h4>
                     <p className="text-sm text-foreground line-clamp-3">{p.body}</p>
-                    <div className="mt-3"><ShareButton postId={p.id} title={p.title} /></div>
+                    <div className="mt-3"><ShareButton postId={p.id} title={p.title} text={p.body} imageUrl={urls[p.id]} /></div>
                   </CardContent>
                 </Card>
               </Link>

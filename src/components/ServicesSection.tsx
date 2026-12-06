@@ -5,6 +5,7 @@ import { Bed, Settings, Shield, Clock } from "lucide-react";
 import ScheduleVisitDialog from "@/components/ScheduleVisitDialog";
 import ServiceReels from "@/components/ServiceReels";
 import OtherServices from "@/components/OtherServices";
+import ShareButton from "@/components/ShareButton";
 
 const ServicesSection = () => {
   const [open, setOpen] = useState(false);
@@ -21,6 +22,7 @@ const ServicesSection = () => {
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">Nossos Serviços</h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">Especializados em consertos e reformas que devolvem o conforto do seu sono</p>
+          <div className="mt-4 flex justify-center"><ShareButton path="/#servicos" title="Serviços — RP SERVIÇOS" text="Conserto de cama box e reforma de colchões em Aracaju. Atendimento a domicílio." /></div>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
@@ -39,6 +41,7 @@ const ServicesSection = () => {
                   ))}
                 </ul>
                 <Button variant="comfort" className="w-full" onClick={() => setOpen(true)}>Solicitar Orçamento</Button>
+                <div className="mt-3"><ShareButton path="/#servicos" title={service.title} text={service.description} /></div>
               </CardContent>
             </Card>
           ))}

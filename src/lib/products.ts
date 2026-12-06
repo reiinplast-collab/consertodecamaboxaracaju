@@ -1,6 +1,9 @@
 import type { Tables } from "@/integrations/supabase/types";
 
 export type Product = Tables<"products">;
+export function productImages(product: Pick<Product, "image_path" | "image_paths">) {
+  return [...new Set([...(product.image_path ? [product.image_path] : []), ...product.image_paths])];
+}
 export type CatalogCategory = "products" | "hospital";
 export type Buyer = { full_name: string; phone: string; neighborhood: string; city: string };
 export const PRODUCT_SLOTS = Array.from({ length: 10 }, (_, index) => index + 1);
@@ -50,6 +53,8 @@ export async function loadProducts(category: CatalogCategory | "all" = "products
   const { data, error } = await query;
   if (error) throw error;
   const products = data ?? [];
-  const entries = await Promise.all(products.map(async (product) => [product.id, await getSignedImageUrl("site-images", product.image_path)] as const));
-  return { products, urls: Object.fromEntries(entries) as Record<string, string | null> };
+  const paths = [...new Set(products.flatMap(productImages))];
+  const images = Object.fromEntries(await Promise.all(paths.map(async (path) => [path, await getSignedImageUrl("site-images", path)] as const))) as Record<string, string | null>;
+  const urls = Object.fromEntries(products.map((product) => [product.id, images[productImages(product)[0]] ?? null])) as Record<string, string | null>;
+  return { products, urls, images };
 }

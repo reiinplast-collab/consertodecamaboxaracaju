@@ -163,6 +163,7 @@ export type Database = {
           description: string
           id: string
           image_path: string | null
+          image_paths: string[]
           price: number
           slot: number
           title: string
@@ -174,6 +175,7 @@ export type Database = {
           description?: string
           id?: string
           image_path?: string | null
+          image_paths?: string[]
           price: number
           slot: number
           title: string
@@ -184,6 +186,7 @@ export type Database = {
           description?: string
           id?: string
           image_path?: string | null
+          image_paths?: string[]
           price?: number
           slot?: number
           title?: string

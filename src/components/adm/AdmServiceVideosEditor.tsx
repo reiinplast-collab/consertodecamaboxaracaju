@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { Film, Loader2, Save, Trash2, Upload } from "lucide-react";
+import { Film, Loader2, Plus, Save, Trash2, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { getSignedImageUrl, saveSettings } from "@/lib/site-content";
-import { normalizeServiceVideos, SERVICE_VIDEO_BUCKET, SERVICE_VIDEO_KEY, type ServiceVideo } from "@/lib/service-videos";
+import { normalizeServiceVideos, nextVideoSlot, SERVICE_VIDEO_BUCKET, SERVICE_VIDEO_KEY, type ServiceVideo } from "@/lib/service-videos";
 import { toast } from "sonner";
 
 function VideoEditor({ video, url, busy, onSave }: { video: ServiceVideo; url: string | null; busy: boolean; onSave: (video: ServiceVideo, file: File | null) => Promise<boolean> }) {
@@ -77,9 +77,10 @@ const AdmServiceVideosEditor = () => {
       const { data, error } = await supabase.from("site_settings").select("value").eq("key", SERVICE_VIDEO_KEY).maybeSingle();
       if (error) throw error;
       const latest = normalizeServiceVideos(data?.value as unknown as ServiceVideo[] ?? []);
-      await saveSettings(SERVICE_VIDEO_KEY, latest.map((item) => item.slot === video.slot ? video : item));
+      const exists = latest.some((item) => item.slot === video.slot);
+      await saveSettings(SERVICE_VIDEO_KEY, exists ? latest.map((item) => item.slot === video.slot ? video : item) : [...latest, video]);
       committed = true;
-      toast.success(video.path ? "Vídeo salvo!" : "Vídeo removido.");
+      toast.success(video.path ? "Vídeo salvo!" : exists ? "Vídeo removido." : "Novo espaço de vídeo adicionado.");
       await load(); return true;
     } catch (error) {
       if (uploaded && !committed) await supabase.storage.from(SERVICE_VIDEO_BUCKET).remove([uploaded]);
@@ -87,7 +88,7 @@ const AdmServiceVideosEditor = () => {
     } finally { setBusy(false); }
   };
   return <section className="space-y-6">
-    <h2 className="text-xl font-bold text-primary">Vídeos dos serviços</h2>
+    <div className="flex flex-wrap justify-between items-center gap-3"><h2 className="text-xl font-bold text-primary">Vídeos dos serviços</h2><Button disabled={busy || loading || failed} onClick={() => save({ slot: nextVideoSlot(videos), title: "", path: null }, null)}><Plus className="w-4 h-4" />Adicionar vídeo</Button></div>
     {busy && <p role="status" className="flex items-center gap-2 text-sm"><Loader2 className="w-4 h-4 animate-spin" />{progress ? "Salvando vídeo…" : "Enviando e salvando…"}</p>}
     {loading ? <Loader2 className="w-6 h-6 animate-spin text-primary" /> : failed ? <Button variant="outline" onClick={load}>Tentar novamente</Button> : <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">{videos.map((video) => <VideoEditor key={video.slot} video={video} url={urls[video.slot] ?? null} busy={busy} onSave={save} />)}</div>}
   </section>;

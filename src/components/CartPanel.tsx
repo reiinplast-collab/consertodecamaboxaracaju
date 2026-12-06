@@ -2,10 +2,10 @@ import { Link } from "react-router-dom";
 import { Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/BrandIcons";
-import { cartPurchaseUrl, cartTotalCents, type CartLine } from "@/lib/cart";
-import { formatPrice, productPath, type Buyer } from "@/lib/products";
+import { cartTotalCents, type CartLine } from "@/lib/cart";
+import { formatPrice, productPath } from "@/lib/products";
 
-export default function CartPanel({ lines, buyer, onQuantity, onClose }: { lines: CartLine[]; buyer: Buyer; onQuantity: (id: string, quantity: number) => void; onClose?: () => void }) {
+export default function CartPanel({ lines, onQuantity, onClose, onRequest }: { lines: CartLine[]; onQuantity: (id: string, quantity: number) => void; onClose?: () => void; onRequest: () => void }) {
   return <section aria-label="Carrinho" className="space-y-4">
     <h2 className="font-bold text-lg text-primary flex items-center gap-2"><ShoppingCart className="w-5 h-5" /> Carrinho</h2>
     {lines.length === 0 ? <p className="text-sm text-muted-foreground py-5">Seu carrinho está vazio.</p> : <ul className="divide-y divide-border">
@@ -19,6 +19,6 @@ export default function CartPanel({ lines, buyer, onQuantity, onClose }: { lines
       </li>)}
     </ul>}
     <div className="border-t border-border pt-4 flex items-center justify-between gap-2"><span className="font-semibold">Total</span><strong className="text-lg tabular-nums" aria-label="Valor total">{formatPrice(cartTotalCents(lines) / 100)}</strong></div>
-    {lines.length > 0 ? <Button asChild className="w-full"><a href={cartPurchaseUrl(lines, buyer, window.location.origin)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon className="w-5 h-5 mr-2 shrink-0" /> SOLICITAR COMPRA</a></Button> : <Button disabled className="w-full">SOLICITAR COMPRA</Button>}
+    <Button disabled={lines.length === 0} onClick={onRequest} className="w-full"><WhatsAppIcon className="w-5 h-5 mr-2 shrink-0" /> SOLICITAR COMPRA</Button>
   </section>;
 }

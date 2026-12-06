@@ -12,3 +12,8 @@
 - [ ] Criar carrinho persistente na sessão com quantidades, total e solicitação pelo WhatsApp.
 - [ ] Criar catálogo e edição ADM para Manutenção Hospitalar e adicionar ao menu.
 - [ ] Testar cadastro, carrinho, detalhes e administração dos dois catálogos.
+- [ ] Abrir catálogo sem cadastro e pedir contato somente na solicitação, enviando seleção e cadastro ao WhatsApp.
+- [ ] Permitir várias imagens por produto no ADM e mostrar galeria no site.
+- [ ] Verificar erros de compartilhamento, adicionar compartilhamento de produtos e serviços com imagem e texto quando permitido.
+- [ ] Permitir adicionar vídeos além dos cinco iniciais no ADM.
+- [ ] Inspecionar arquivos de organização de visitas anexados e integrar a automação compatível.
