@@ -86,7 +86,7 @@ const AdmPanel = () => {
             <TabsTrigger value="hospital">Manutenção Hospitalar</TabsTrigger>
             <TabsTrigger value="service-videos">Vídeos de serviços</TabsTrigger>
             <TabsTrigger value="other-services">Outros serviços</TabsTrigger>
-            <TabsTrigger value="appointments">Agendados</TabsTrigger>
+            <TabsTrigger value="appointments" onClick={() => window.open("https://premium-dash-pro.lovable.app/", "_blank", "noopener,noreferrer")}>Agendados</TabsTrigger>
             <TabsTrigger value="requests">Pedidos</TabsTrigger>
             <TabsTrigger value="visits">Visitas</TabsTrigger>
           </TabsList>
