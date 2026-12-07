@@ -9,12 +9,13 @@ import { supabase } from "@/integrations/supabase/client";
 import { catalogSlots, nextProductSlot, productImages, formatPrice, loadProducts, type Product, type CatalogCategory } from "@/lib/products";
 import { toast } from "sonner";
 
-type Draft = { slot: number; title: string; description: string; price: string; image_paths: string[] };
+type Draft = { slot: number; title: string; description: string; price: string; image_paths: string[]; supplier_url: string };
 const AdmProductsEditor = ({ category = "products" }: { category?: CatalogCategory }) => {
   const hospital = category === "hospital";
   const [products, setProducts] = useState<Product[]>([]);
   const [urls, setUrls] = useState<Record<string, string | null>>({});
   const [images, setImages] = useState<Record<string, string | null>>({});
+  const [suppliers, setSuppliers] = useState<Record<string, string>>({});
   const [draft, setDraft] = useState<Draft | null>(null);
   const [files, setFiles] = useState<File[]>([]);
   const [previews, setPreviews] = useState<string[]>([]);
@@ -24,7 +25,9 @@ const AdmProductsEditor = ({ category = "products" }: { category?: CatalogCatego
   const input = useRef<HTMLInputElement>(null);
   const load = async () => {
     setLoading(true); setFailed(false);
-    try { const result = await loadProducts(category); setProducts(result.products); setUrls(result.urls); setImages(result.images); }
+    try { const result = await loadProducts(category); setProducts(result.products); setUrls(result.urls); setImages(result.images);
+      const { data } = await supabase.from("product_suppliers").select("product_id, supplier_url");
+      setSuppliers(Object.fromEntries((data ?? []).map((row) => [row.product_id, row.supplier_url]))); }
     catch { setFailed(true); toast.error("Não foi possível carregar o catálogo."); }
     finally { setLoading(false); }
   };
@@ -35,7 +38,7 @@ const AdmProductsEditor = ({ category = "products" }: { category?: CatalogCatego
   }, [files]);
   const edit = (slot: number, product?: Product) => {
     setFiles([]);
-    setDraft({ slot, title: product?.title ?? "", description: product?.description ?? "", price: product ? String(product.price).replace(".", ",") : "", image_paths: product ? productImages(product) : [] });
+    setDraft({ slot, title: product?.title ?? "", description: product?.description ?? "", price: product ? String(product.price).replace(".", ",") : "", image_paths: product ? productImages(product) : [], supplier_url: product ? suppliers[product.id] ?? "" : "" });
   };
   const save = async (event: FormEvent) => {
     event.preventDefault(); if (!draft) return;
@@ -54,8 +57,12 @@ const AdmProductsEditor = ({ category = "products" }: { category?: CatalogCatego
       }
       const paths = [...draft.image_paths, ...uploaded];
       const existing = products.find((product) => product.slot === draft.slot);
-      const { error } = await supabase.from("products").upsert({ ...(existing ? { id: existing.id } : {}), category, slot: draft.slot, title: draft.title.trim(), description: draft.description.trim(), price, image_path: paths[0] ?? null, image_paths: paths }, { onConflict: "category,slot" });
+      const { data: saved, error } = await supabase.from("products").upsert({ ...(existing ? { id: existing.id } : {}), category, slot: draft.slot, title: draft.title.trim(), description: draft.description.trim(), price, image_path: paths[0] ?? null, image_paths: paths }, { onConflict: "category,slot" }).select("id").single();
       if (error) throw error;
+      const supplier = draft.supplier_url.trim();
+      if (supplier && !/^https?:\/\//i.test(supplier)) throw new Error("O link do fornecedor deve começar com http:// ou https://");
+      const { error: supplierError } = await supabase.from("product_suppliers").upsert({ product_id: saved.id, supplier_url: supplier, updated_at: new Date().toISOString() });
+      if (supplierError) throw supplierError;
       committed = true; setDraft(null); setFiles([]); toast.success(hospital ? "Serviço salvo!" : "Produto salvo!"); await load();
     } catch (error) {
       if (!committed && uploaded.length) await supabase.storage.from("site-images").remove(uploaded);
@@ -98,6 +105,7 @@ const AdmProductsEditor = ({ category = "products" }: { category?: CatalogCatego
           <div><Label htmlFor="product-title">{hospital ? "Nome do serviço" : "Nome do produto"}</Label><Input id="product-title" required disabled={saving} maxLength={160} value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} /></div>
           <div><Label htmlFor="product-description">{hospital ? "Descrição do serviço" : "Informações do produto"}</Label><Textarea id="product-description" rows={4} disabled={saving} value={draft.description} onChange={(event) => setDraft({ ...draft, description: event.target.value })} /></div>
           <div><Label htmlFor="product-price">Preço (R$)</Label><Input id="product-price" inputMode="decimal" placeholder="0,00" required disabled={saving} value={draft.price} onChange={(event) => setDraft({ ...draft, price: event.target.value })} /></div>
+          <div><Label htmlFor="product-supplier">Link do fornecedor (visível só no ADM)</Label><Input id="product-supplier" type="url" placeholder="https://..." maxLength={1000} disabled={saving} value={draft.supplier_url} onChange={(event) => setDraft({ ...draft, supplier_url: event.target.value })} />{draft.supplier_url.trim() && /^https?:\/\//i.test(draft.supplier_url.trim()) && <a href={draft.supplier_url.trim()} target="_blank" rel="noreferrer" className="text-sm text-primary underline">Abrir fornecedor</a>}</div>
           <div className="flex flex-wrap gap-2"><Button type="submit" disabled={saving}>{saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}{hospital ? "Salvar serviço" : "Salvar produto"}</Button><Button type="button" variant="ghost" disabled={saving} onClick={() => { setDraft(null); setFiles([]); }}>Cancelar</Button></div>
         </form>}
       </DialogContent>

@@ -157,6 +157,33 @@ export type Database = {
         }
         Relationships: []
       }
+      product_suppliers: {
+        Row: {
+          product_id: string
+          supplier_url: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          product_id: string
+          supplier_url?: string
+          updated_at?: string
+        }
+        Update: {
+          product_id?: string
+          supplier_url?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_suppliers_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: true
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
           category: string

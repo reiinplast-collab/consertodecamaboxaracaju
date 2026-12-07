@@ -36,6 +36,7 @@ export type SocialSettings = {
   youtube_url: string;
   facebook_url: string;
   instagram_url: string;
+  extra?: { label: string; url: string }[];
 };
 
 export const DEFAULTS = {
@@ -73,6 +74,7 @@ export const DEFAULTS = {
     youtube_url: "",
     facebook_url: "",
     instagram_url: "",
+    extra: [],
   } as SocialSettings,
 };
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Menu, ShieldCheck, X as CloseIcon } from "lucide-react";
+import { Globe, Menu, ShieldCheck, X as CloseIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon, YouTubeIcon } from "@/components/BrandIcons";
 import { supabase } from "@/integrations/supabase/client";
@@ -40,6 +40,7 @@ const SiteHeader = () => {
     { url: social.youtube_url, icon: YouTubeIcon, label: "YouTube" },
     { url: social.facebook_url, icon: FacebookIcon, label: "Facebook" },
     { url: social.instagram_url, icon: InstagramIcon, label: "Instagram" },
+    ...(social.extra ?? []).filter((s) => /^https?:\/\//i.test(s.url.trim())).map((s) => ({ url: s.url.trim(), label: s.label.trim() || "Rede social", icon: ({ className }: { className?: string }) => <Globe className={`${className} text-primary`} /> })),
   ].filter((s) => s.url);
 
   return (
@@ -57,7 +58,7 @@ const SiteHeader = () => {
           {items.map(renderLink)}
           <div className="flex items-center gap-2 border-l border-border pl-4">
             {socialLinks.map((s) => (
-              <a key={s.label} href={s.url} target="_blank" rel="noreferrer" aria-label={s.label}
+              <a key={s.url} href={s.url} target="_blank" rel="noreferrer" aria-label={s.label}
                 className="transition-transform hover:-translate-y-0.5 hover:scale-110">
                 <s.icon className="h-6 w-6" />
               </a>
@@ -82,7 +83,7 @@ const SiteHeader = () => {
             {socialLinks.length > 0 && (
               <div className="flex items-center gap-4 pt-2 border-t border-border">
                 {socialLinks.map((s) => (
-                  <a key={s.label} href={s.url} target="_blank" rel="noreferrer" aria-label={s.label}
+                  <a key={s.url} href={s.url} target="_blank" rel="noreferrer" aria-label={s.label}
                     className="transition-transform hover:scale-110">
                     <s.icon className="h-7 w-7" />
                   </a>

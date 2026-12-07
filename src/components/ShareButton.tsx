@@ -43,12 +43,17 @@ const ShareButton = ({ postId, path, title, text = "", imageUrl }: Props) => {
     const anchor = document.createElement("a"); anchor.href = objectUrl; anchor.download = file.name; anchor.click();
     window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
   };
+  const shareImage = async (fallback: () => void) => {
+    if (file && navigator.canShare?.({ files: [file] })) { await nativeShare(); return; }
+    fallback();
+    if (imageUrl) toast.info("Neste computador a rede social mostra apenas o link. Use Baixar imagem para anexar a foto.");
+  };
   const options = [
     { label: "Instagram", icon: InstagramIcon, action: async () => { if (await copy()) open("https://www.instagram.com/"); } },
-    { label: "Facebook", icon: FacebookIcon, action: () => open(socialShareUrl("Facebook", url, `${title}\n${text}`)) },
-    { label: "Telegram", icon: TelegramIcon, action: () => open(socialShareUrl("Telegram", url, `${title}\n${text}`)) },
-    { label: "X", icon: XIcon, action: () => open(socialShareUrl("X", url, `${title}\n${text}`)) },
-    { label: "WhatsApp", icon: WhatsAppIcon, action: () => open(socialShareUrl("WhatsApp", url, `${title}\n${text}`)) },
+    { label: "Facebook", icon: FacebookIcon, action: () => shareImage(() => open(socialShareUrl("Facebook", url, `${title}\n${text}`))) },
+    { label: "Telegram", icon: TelegramIcon, action: () => shareImage(() => open(socialShareUrl("Telegram", url, `${title}\n${text}`))) },
+    { label: "X", icon: XIcon, action: () => shareImage(() => open(socialShareUrl("X", url, `${title}\n${text}`))) },
+    { label: "WhatsApp", icon: WhatsAppIcon, action: () => shareImage(() => open(socialShareUrl("WhatsApp", url, `${title}\n${text}`))) },
   ];
   return <div onClick={(event) => { event.preventDefault(); event.stopPropagation(); }}>
     <Popover><PopoverTrigger asChild><Button size="sm" className="gap-2 font-bold"><Share2 className="w-4 h-4" /> COMPARTILHA</Button></PopoverTrigger>

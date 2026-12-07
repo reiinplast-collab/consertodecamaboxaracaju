@@ -50,7 +50,7 @@ const AdmAppointments = () => {
   return (
     <Card>
       <CardHeader className="flex flex-row justify-between items-center">
-        <CardTitle>Serviços agendados ({items.length})</CardTitle>
+        <div className="flex flex-wrap items-center justify-between gap-2"><CardTitle>Serviços agendados ({items.length})</CardTitle><Button variant="outline" size="sm" onClick={() => window.open("https://premium-dash-pro.lovable.app/", "_blank", "noopener,noreferrer")}>Abrir painel administrativo</Button></div>
         {!editing && <Button size="sm" className="gap-2" onClick={() => setEditing({ ...empty, scheduled_date: today() })}><Plus className="w-4 h-4" /> Novo agendamento</Button>}
       </CardHeader>
       <CardContent className="space-y-4">

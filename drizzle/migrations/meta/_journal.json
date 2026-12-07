@@ -57,6 +57,13 @@
       "when": 1796564462938,
       "tag": "0007_product_image_galleries",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796644234039,
+      "tag": "0008_product_supplier_links",
+      "breakpoints": true
     }
   ]
 }

@@ -16,4 +16,5 @@
 - [ ] Permitir várias imagens por produto no ADM e mostrar galeria no site.
 - [ ] Verificar erros de compartilhamento, adicionar compartilhamento de produtos e serviços com imagem e texto quando permitido.
 - [ ] Permitir adicionar vídeos além dos cinco iniciais no ADM.
-- [ ] Inspecionar arquivos de organização de visitas anexados e integrar a automação compatível.
+- [x] Integração Rybbit cancelada pelo usuário.
+- [x] Compartilhar com a imagem do item (no celular), link do fornecedor só no ADM, redes sociais extras e atalho do painel externo em Agendados.
