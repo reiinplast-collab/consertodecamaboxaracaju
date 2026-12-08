@@ -131,6 +131,7 @@ export type Database = {
           body: string
           created_at: string
           id: string
+          image_paths: string[]
           image_url: string | null
           published: boolean
           title: string
@@ -141,6 +142,7 @@ export type Database = {
           body?: string
           created_at?: string
           id?: string
+          image_paths?: string[]
           image_url?: string | null
           published?: boolean
           title: string
@@ -150,6 +152,7 @@ export type Database = {
           body?: string
           created_at?: string
           id?: string
+          image_paths?: string[]
           image_url?: string | null
           published?: boolean
           title?: string

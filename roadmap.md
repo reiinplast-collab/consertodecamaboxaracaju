@@ -18,3 +18,8 @@
 - [ ] Permitir adicionar vídeos além dos cinco iniciais no ADM.
 - [x] Integração Rybbit cancelada pelo usuário.
 - [x] Compartilhar com a imagem do item (no celular), link do fornecedor só no ADM, redes sociais extras e atalho do painel externo em Agendados.
+- [x] Permitir várias imagens por postagem no ADM e revelar as adicionais na página LER MAIS.
+- [x] Adicionar navegação por setas e miniaturas às imagens dos produtos.
+- [x] Mostrar vídeos em carrossel com setas sem ampliar a área da seção.
+- [x] Oferecer acesso oficial ao Gmail e compartilhar imagem, texto e link quando o aparelho permitir.
+- [ ] Verificar galerias, carrossel e compartilhamento no navegador.
