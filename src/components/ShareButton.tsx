@@ -27,7 +27,7 @@ const ShareButton = ({ postId, path, title, text = "", imageUrl }: Props) => {
   }, [imageUrl]);
 
   const open = (href: string) => {
-    if (!window.open(href, "_blank", "noopener,noreferrer")) toast.error("O navegador bloqueou a nova aba. Permita novas janelas para continuar.");
+    window.open(href, "_blank", "noopener,noreferrer");
   };
   const copy = async (notify = true) => {
     try {
